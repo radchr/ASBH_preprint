@@ -1,0 +1,103 @@
+Warriner CENTERED: 13904 valid words (‖EPA‖ > 0.1)
+
+======================================================================
+CORRECTED #05: SPAML × CENTERED WARRINER
+======================================================================
+  Related: 906, Unrelated: 865
+  S² angular     : d=-0.660  (rel=0.842 unr=1.321)
+  Euclidean      : d=-0.745  (rel=1.671 unr=2.561)
+  S² angular      → emb_cos: r=-0.1034 (p=1.83e-03)
+  Euclidean       → emb_cos: r=-0.0832 (p=1.22e-02)
+  Cosine          → emb_cos: r=-0.1037 (p=1.77e-03)
+  S²      : BIC=-4000.9 R²=0.0107
+  Euclid  : BIC=-3997.4 R²=0.0069
+  Cosine  : BIC=-4001.0 R²=0.0108
+
+======================================================================
+J: Ω₀ RANGE (CENTERED WARRINER)
+======================================================================
+  Max Ω₀: 6.283 (360.0°)
+  Mean Ω₀: 1.003 (57.5°)
+    coil           : V=-0.06 A=-1.28 D=-0.18
+    climax         : V=+2.53 A=+1.83 D=+1.21
+    impossible     : V=-1.50 A=-0.48 D=-1.50
+  Ω₀ >    45°: 30.49%
+  Ω₀ >    90°: 16.53%
+  Ω₀ >   180°: 7.43%
+  Ω₀ >   354°: 7.43%
+  VERDICT: Test 1(d) FEASIBLE
+
+======================================================================
+G: TEST 0 PROXY — NORM EFFECT (CENTERED)
+======================================================================
+  Pairs with cos_sim > 0.95 AND norm_ratio > 1.5: 50990
+  Mean norm ratio: 2.16
+  Max norm ratio: 16.35
+
+  Norm by valence hemisphere:
+    Positive V: mean norm = 1.873 (n=7756)
+    Negative V: mean norm = 1.868 (n=5940)
+    t = 0.47, p = 6.41e-01
+    → Norms similar across directions
+
+  Words with ‖centered EPA‖ < 0.1: 1 (0.0%)
+
+======================================================================
+E: LANCASTER SENSORIMOTOR — FIBRE TEST (CENTERED)
+======================================================================
+  Merged: 13374 words
+  Valid: 13343 words
+
+  Clusters: 80 (with ≥8 words)
+  Within-cluster modality variance:  0.010891
+  Between-cluster modality variance: 0.000656
+  Within/Between ratio: 16.60
+  Mean unique dominant modalities per cluster: 5.5/6
+
+  Interpretation:
+  ✓ Ratio > 1: modality varies MORE within same EPA direction than between
+    → Modality NOT determined by direction → FIBRE SUPPORTED
+
+======================================================================
+CORRECTED PERSISTENT HOMOLOGY (CENTERED WARRINER)
+======================================================================
+  H_0: total=400, infinite=1, significant(>0.47)=0
+       Top lifespans: ['0.433', '0.432', '0.428', '0.418', '0.412']
+  H_1: total=111, infinite=0, significant(>0.47)=1
+       Top lifespans: ['0.561', '0.181', '0.179', '0.161', '0.126']
+  H_2: total=3, infinite=0, significant(>0.47)=1
+       Top lifespans: ['0.699', '0.005', '0.004']
+
+======================================================================
+GRAND SUMMARY — CORRECTED + SECOND WAVE
+======================================================================
+
+CRITICAL FIX: Warriner VAD scale [1,9] → centered at 5 before S² projection.
+Previous (uncentered): max Ω₀ = 7.5°, S² d = -0.58
+Corrected (centered):  max Ω₀ = 360°,  S² d = -0.660
+
+#05 CORRECTED (SPAML × Centered Warriner):
+  S² discrimination:      d = -0.660
+  Euclidean discrimination: d = -0.745
+  → Euclidean still better
+
+J. Ω₀ RANGE (centered):
+  Max Ω₀: 360°
+  > 90°: 16.5%
+  > 180°: 7.4%
+  → Test 1(d) FEASIBLE
+
+G. TEST 0 PROXY:
+  Same-direction/different-norm pairs: 50990
+  Norm differs by valence hemisphere: NO
+
+E. LANCASTER FIBRE TEST:
+  Within/Between modality variance ratio: 16.60
+  Unique dominant modalities: 5.5/6
+  → FIBRE SUPPORTED
+
+IMPACT ON PREVIOUS ANALYSES:
+  ACT-based (#01-#04): UNAFFECTED (ACT already centered)
+  Warriner-based (#05, PH Warriner): CORRECTED above
+  All 13 ACT analyses: remain valid
+

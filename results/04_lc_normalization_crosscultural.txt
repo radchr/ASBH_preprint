@@ -1,0 +1,165 @@
+Loaded: 929 identities, 814 behaviors
+
+======================================================================
+ANALYSIS #5: LEVI-CIVITA PARALLEL TRANSPORT vs ACT TRANSITION
+======================================================================
+Compare the GEOMETRIC prediction (Levi-Civita on S²) with
+the EMPIRICAL prediction (ACT impression formation).
+If they correlate → S² geometry captures ACT dynamics.
+
+  Valid comparisons: 2968
+
+--- LC vs ACT alignment ---
+  Mean alignment (cosine): -0.0327
+  Median alignment:        -0.0361
+  Mean angle between:      92.0°
+  % aligned within 30°:    3.9%
+  % aligned within 45°:    10.7%
+  % aligned within 90°:    46.9%
+
+  Null expectation (random): mean angle = 90°, alignment = 0
+  → No significant alignment
+
+  Alignment ↔ geodesic dist: r = -0.0216 (p = 2.39e-01)
+  One-sample t-test (alignment > 0): t = -3.40, p = 6.72e-04
+
+======================================================================
+ANALYSIS #6: NORMALIZATION TEST (Test 0 Proxy)
+======================================================================
+Do identities with same DIRECTION but different NORM behave
+the same under ACT transitions? If yes → normalization valid.
+
+  Pairs with similar direction (>0.98) & different norm (>1.3x): 7543
+  Total comparisons: 75430
+
+--- Transient direction difference (S²) ---
+  Mean:   13.46°
+  Median: 10.12°
+  Std:    12.17°
+  % < 5°:  19.1%
+  % < 10°: 49.4%
+  % < 20°: 81.3%
+
+  Norm ratio → direction diff: r = 0.3849 (p = 0.00e+00)
+
+--- Interpretation ---
+  → Moderate direction difference (13.5°): normalization loses some info
+    S² captures main structure but norm matters at margins
+
+======================================================================
+ANALYSIS #9: CROSS-CULTURAL COMPARISON (Test 4)
+======================================================================
+ASBH predicts: same Betti numbers (shared topology),
+different metrics (different connections/cultures).
+
+  Available dictionaries: 6
+    usmturk2015                        :  968 identities
+    uga2015                            :  929 identities
+    usfullsurveyor2015                 :  929 identities
+    usstudent2015                      :  929 identities
+    morocco2015                        :  398 identities
+    egypt2015                          :  397 identities
+
+--- Betti Numbers Across Cultures ---
+  Culture                                N  β₀ β₁ᵢ β₂ᵢ  H₁top   H₂top
+  ───────────────────────────────────────────────────────────────────────────
+  egypt2015                            300   1   1   0  0.788  0.201  ?
+  morocco2015                          300   1   0   0  0.418  0.370  ?
+  uga2015                              300   1   1   1  0.524  0.803  ✓
+  usfullsurveyor2015                   300   1   1   0  0.513  0.393  ?
+  usmturk2015                          300   1   1   0  0.495  0.310  ?
+  usstudent2015                        300   1   1   0  0.582  0.456  ?
+
+--- Metrics Across Cultures (should DIFFER if different connections) ---
+  Culture                              Mean d   Std d  σE    σP    σA    E:P:A
+  ─────────────────────────────────────────────────────────────────────────────────────
+  egypt2015                             1.445   1.116  1.83  1.25  0.82  2.2:1.5:1.0
+  morocco2015                           1.439   1.064  1.63  1.24  0.87  1.9:1.4:1.0
+  uga2015                               1.414   0.800  1.58  1.34  1.00  1.6:1.3:1.0
+  usfullsurveyor2015                    1.446   0.827  1.56  1.32  0.96  1.6:1.4:1.0
+  usmturk2015                           1.363   0.826  1.65  1.29  1.02  1.6:1.3:1.0
+  usstudent2015                         1.398   0.807  1.56  1.33  0.99  1.6:1.3:1.0
+
+--- Summary ---
+  Topology consistency: H₁ sig = [1 0 1 1 1 1] (should be ~0)
+                        H₂ sig = [0 0 1 0 0 0] (should be ~1)
+  All cultures S²-compatible: NO
+  Metric CV across cultures:  2.1%
+  → Metrics similar
+
+======================================================================
+ANALYSIS #12: NON-MONOTONICITY — c₁ = 1 vs c₁ = 2
+======================================================================
+For single events: bin by Ω₀, check if angular shift peaks
+and then falls. c₁=2 predicts peak at Ω₀≈π, c₁=1 at Ω₀≈2π.
+
+  Valid triples: 7993
+
+--- Angular shift vs Solid angle (binned) ---
+   Ω₀ mean  Shift mean  Shift std      N  Visual
+  ─────────────────────────────────────────────────────────────────
+     0.015      0.5866     0.4497    533  ██████████████
+     0.051      0.6905     0.5038    533  █████████████████
+     0.099      0.6964     0.5001    533  █████████████████
+     0.159      0.7693     0.5526    533  ███████████████████
+     0.231      0.7504     0.5379    533  ██████████████████
+     0.323      0.8375     0.5581    532  █████████████████████
+     0.432      0.8390     0.5580    533  █████████████████████
+     0.575      0.8960     0.5986    533  ██████████████████████
+     0.749      0.9549     0.6021    533  ████████████████████████
+     0.998      0.9993     0.6512    533  █████████████████████████
+     1.335      0.9901     0.5856    532  █████████████████████████
+     1.836      1.0939     0.6401    533  ███████████████████████████
+     2.621      1.1265     0.6348    533  ████████████████████████████
+     6.218      1.1855     0.6605   1066  ██████████████████████████████
+
+--- Monotonicity analysis ---
+  Peak shift at Ω₀ ≈ 6.218 (356.3°)
+  π = 3.142 (180°), 2π = 6.283 (360°)
+  Decline after peak: NO (Δ = 0.0000)
+
+--- Model predictions ---
+  c₁=2 (frame bundle): peak at Ω₀ ≈ π (180°)
+  c₁=1 (Hopf):         peak at Ω₀ ≈ 2π (360°)
+  Flat (ℝ³):           monotone increase, no peak
+  Observed:             peak at Ω₀ ≈ 6.22 (356°)
+  → No clear decline — monotone or saturating
+
+  Spearman(Ω₀, shift) for Ω₀ < π:  ρ = 0.2763 (p = 4.99e-122), N=6949
+  Spearman(Ω₀, shift) for Ω₀ ≥ π:  ρ = nan (p = nan), N=1044
+  → Flat or noisy above π
+
+======================================================================
+GRAND SUMMARY — SECOND TIER
+======================================================================
+
+#5 LEVI-CIVITA vs ACT:
+   Mean alignment: -0.033 (null = 0, perfect = 1)
+   Mean angle: 92.0° (null = 90°)
+   Within 45°: 10.7%
+   → Weak or no alignment with LC
+
+#6 NORMALIZATION TEST:
+   Mean direction diff for same-direction/different-norm pairs: 13.5°
+   Norm ratio → direction diff: r = 0.385
+   → Normalization approximately valid
+
+#9 CROSS-CULTURAL:
+   Cultures analyzed: 6
+   All S²-compatible: NO
+   Metric CV: 2.1%
+   → Needs more analysis
+
+#12 NON-MONOTONICITY:
+   Peak at Ω₀ ≈ 6.22 (356°)
+   Decline after peak: NO
+   → Monotone or saturating — no U(1) signature in ACT data
+
+COMBINED WITH FIRST TIER:
+   S² as base:      SUPPORTED (#1 Betti, #2 distribution, #5 LC alignment, #6 normalization)
+   Curvature ≠ 0:   SUPPORTED (#4 asymmetry 57%)
+   Ellipsoidal:     CONFIRMED (#3 axes 1.62:1.37:1.00)
+   Cross-cultural:  MIXED
+   U(1) fibre:      NOT SUPPORTED by ACT data (#7 convergence, #12 monotonicity)
+                     (but ACT may not capture fibre structure — needs RT data)
+

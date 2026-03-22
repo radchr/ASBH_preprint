@@ -1,0 +1,170 @@
+Loaded: 929 identities, 814 behaviors
+Valid on S²: 929
+
+======================================================================
+ANALYSIS #1: PERSISTENT HOMOLOGY
+======================================================================
+
+--- ACT Identities (subsampled) ---
+  ASBH predicts: β₀=1, β₁=0, β₂=1
+
+  [ACT identities] N=400
+    H_0: total=400, infinite=1, significant(>0.47)=0
+         Top 5 lifespans: ['0.344', '0.303', '0.301', '0.294', '0.281']
+    H_1: total=104, infinite=0, significant(>0.47)=1
+         Top 5 lifespans: ['0.699', '0.344', '0.176', '0.174', '0.171']
+    H_2: total=3, infinite=0, significant(>0.47)=1
+         Top 5 lifespans: ['0.645', '0.009', '0.001']
+
+--- Null: Uniform random on S² ---
+
+  [Random S²] N=400
+    H_0: total=400, infinite=1, significant(>0.47)=0
+         Top 5 lifespans: ['0.270', '0.255', '0.242', '0.240', '0.230']
+    H_1: total=106, infinite=0, significant(>0.47)=0
+         Top 5 lifespans: ['0.249', '0.226', '0.203', '0.203', '0.179']
+    H_2: total=1, infinite=0, significant(>0.47)=1
+         Top 5 lifespans: ['1.437']
+
+--- Null: Random ℝ³ ball → S² ---
+
+  [Ball→S²] N=400
+    H_0: total=400, infinite=1, significant(>0.47)=0
+         Top 5 lifespans: ['0.269', '0.264', '0.258', '0.251', '0.249']
+    H_1: total=107, infinite=0, significant(>0.47)=0
+         Top 5 lifespans: ['0.330', '0.276', '0.259', '0.258', '0.252']
+    H_2: total=2, infinite=0, significant(>0.47)=1
+         Top 5 lifespans: ['1.389', '0.002']
+
+--- Warriner (N=400 subsample from 13914) ---
+
+  [Warriner] N=400
+    H_0: total=400, infinite=1, significant(>0.13)=0
+         Top 5 lifespans: ['0.099', '0.085', '0.079', '0.074', '0.073']
+    H_1: total=104, infinite=0, significant(>0.13)=0
+         Top 5 lifespans: ['0.025', '0.021', '0.020', '0.016', '0.014']
+    H_2: total=1, infinite=0, significant(>0.13)=0
+         Top 5 lifespans: ['0.000']
+
+======================================================================
+ANALYSIS #2: DISTRIBUTION ON S²
+======================================================================
+
+--- Coverage ---
+  θ (polar):  [0.173, 2.793] / [0, 3.142]  = 83%
+  φ (azimuth): [-3.138, 3.126] / [-3.142, 3.142] = 100%
+
+--- PCA ---
+  PC1=56.3%  PC2=28.3%  PC3=15.4%
+  → All 3 PCs substantial → genuinely 2D surface in 3D
+
+--- Anisotropy ---
+  Mean resultant R = 0.3594
+  Mean direction: E=0.67 P=0.57 A=0.47
+  → Cluster toward positive E
+
+--- Octant distribution ---
+    E+P+A+:  389 ( 41.9%) ████████████████████
+    E+P+A-:  125 ( 13.5%) ██████
+    E+P-A+:   62 (  6.7%) ███
+    E+P-A-:   62 (  6.7%) ███
+    E-P+A+:   80 (  8.6%) ████
+    E-P+A-:   21 (  2.3%) █
+    E-P-A+:   97 ( 10.4%) █████
+    E-P-A-:   86 (  9.3%) ████
+
+--- EPA norms (zero point check) ---
+  min=0.122 mean=2.222 max=5.477
+  ‖EPA‖ < 0.3: 4 (0.4%) → zero point minimal
+
+======================================================================
+ANALYSIS #3: AXIS SCALES
+======================================================================
+
+  σ_E=1.559  σ_P=1.317  σ_A=0.963
+  Ratio: 1.62 : 1.37 : 1.00
+  CV of ratios: 19.1%
+  → Ellipsoidal
+
+  Warriner: σ_V=1.275 σ_A=0.896 σ_D=0.938
+  Ratio: 1.42 : 1.00 : 1.05
+
+======================================================================
+ANALYSIS #4: TRANSITION ASYMMETRY (CURVATURE)
+======================================================================
+
+  Valid pairs: 2000
+  Mean asymmetry: 29.2° (57.2% of mean shift)
+  Asymmetry ↔ geodesic distance: r=0.1463 (p=4.82e-11)
+  Paired t-test (fwd vs bwd): t=-0.75, p=4.55e-01
+  Pairs with asymmetry > 10°: 71.4%
+  Pairs with asymmetry > 30°: 36.4%
+  → Curvature signature: YES
+
+======================================================================
+ANALYSIS #7: REPEATED APPLICATION (PHASE ACCUMULATION)
+======================================================================
+
+  Valid scenarios: 100
+    converge    : 100 (100.0%)
+
+--- Step decay (last step / first step) ---
+  Mean:   0.0000
+  Median: 0.0000
+
+--- Convergence ---
+  100 converge, mean at step 6.2
+
+--- Final angles ---
+  Mean final angle: 1.433 rad (82.1°)
+  Mean max angle:   1.439 rad (82.4°)
+
+--- Growth after step 10 ---
+  Mean angle at step 10: 1.431 rad
+  Mean angle at step 20: 1.433 rad
+  Mean growth [10→20]:   0.0028 rad
+  → Saturated (ℝ-like fixed point)
+
+--- Examples ---
+  [converge  ] loser          brawl_with  → 0.00 1.27 1.55 1.64 1.68 1.70 1.70 1.71 1.71 1.71...
+  [converge  ] stepmother     smirk_at    → 0.00 1.19 1.40 1.43 1.44 1.44 1.43 1.43 1.43 1.43...
+  [converge  ] brother_in_law get_even_wi → 0.00 1.70 2.08 2.19 2.24 2.27 2.28 2.29 2.29 2.30...
+  [converge  ] farm_laborer   enchant     → 0.00 0.21 0.32 0.38 0.42 0.44 0.45 0.46 0.46 0.46...
+  [converge  ] chemical_engin brush_off   → 0.00 0.16 0.23 0.26 0.27 0.28 0.29 0.29 0.29 0.29...
+  [converge  ] loser          blind       → 0.00 1.60 2.27 2.42 2.48 2.50 2.52 2.53 2.53 2.53...
+
+======================================================================
+GRAND SUMMARY
+======================================================================
+
+#1 PERSISTENT HOMOLOGY:
+   → Check H₀, H₁, H₂ counts above
+   → Compare ACT data vs null models
+   → Key: is H₁ quiet (β₁≈0) for ACT but not for alternatives?
+
+#2 S² DISTRIBUTION:
+   → PCA: 56/28/15% — genuinely 2D
+   → Anisotropy R=0.359 — moderate clustering toward E+
+   → Zero-point terms: 4 — not a problem
+
+#3 AXIS SCALES:
+   → E:P:A = 1.62:1.37:1.00
+   → Ellipsoidal — round metric is approximation
+
+#4 ASYMMETRY:
+   → 29.2° mean asymmetry (57% of shift)
+   → Curvature signature: YES
+   → Asymmetry grows with distance: r=0.146
+
+#7 REPEATED APPLICATION:
+   → Dominant pattern: converge (100%)
+   → Median step decay: 0.0000
+   → Converges to fixed point → ℝ-bundle behavior
+
+IMPLICATIONS FOR ASBH:
+   #1 → If β₁=0 confirmed: S² topology supported
+   #2 → S² is genuine 2D surface, not collapsed
+   #3 → Ellipsoidal metric → first correction to round S²
+   #4 → Asymmetry confirms non-flat geometry
+   #7 → Convergence/oscillation pattern distinguishes U(1) vs ℝ vs ℤ₂
+

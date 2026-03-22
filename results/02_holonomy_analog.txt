@@ -1,0 +1,136 @@
+Loaded: 929 identities, 814 behaviors, 15 equation terms
+
+============================================================
+ANALYSIS A: Actor Angular Shift on S² vs Solid Angle
+============================================================
+Question: when A does X to B, how much does A's direction
+on S² rotate? Is this rotation predicted by Ω₀(A,X,B)?
+
+Valid triples: 4994
+
+--- Angular shift on S² (direction change) ---
+  Ω₀ → Angular shift (S²):     r = 0.2448  (p = 4.89e-69)  ρ = 0.3117
+  Euclidean area → Ang shift:   r = 0.1629  (p = 5.00e-31)
+
+--- Euclidean shift in ℝ³ (magnitude change) ---
+  Ω₀ → Euclidean shift (ℝ³):   r = 0.1806  (p = 6.92e-38)
+  Euclidean area → Euc shift:   r = 0.4101  (p = 6.50e-202)
+
+--- Partial: Ω₀ → Angular shift | Euclidean area ---
+  r_partial = 0.1894  (p = 1.49e-41)
+
+--- EPA norm → Angular shift: r = -0.3700 (p = 7.59e-162) ---
+
+============================================================
+ANALYSIS B: Closed Loop A→X→B→Y→C→Z→A (Holonomy Analog)
+============================================================
+Question: after a round trip through 3 identities,
+how much does A's direction on S² rotate?
+Is this cumulative rotation predicted by Ω₀(A,B,C)?
+
+Valid loops: 3000
+
+Descriptive statistics:
+       solid_angle  holonomy_angle  euc_loop_shift  euclidean_area
+count    3000.0000       3000.0000       3000.0000       3000.0000
+mean        1.4169          1.4121          3.1050          2.4567
+std         2.0023          0.6752          1.5471          1.9469
+min         0.0003          0.0164          0.1058          0.0293
+25%         0.1476          0.8852          1.9374          0.9937
+50%         0.5198          1.4247          2.8858          2.0153
+75%         1.6457          1.8958          4.0199          3.3460
+max         6.2832          3.1166         12.1951         15.2585
+
+--- Holonomy angle on S² (direction change after loop) ---
+  Ω₀ → Holonomy angle:         r = 0.0185  (p = 3.12e-01)  ρ = 0.0195
+  Euclidean area → Holonomy:    r = -0.0228  (p = 2.12e-01)
+
+--- Euclidean loop shift in ℝ³ ---
+  Ω₀ → Euclidean loop shift:    r = -0.0201  (p = 2.71e-01)
+  Euclidean area → Euc shift:   r = 0.0580  (p = 1.48e-03)
+
+--- Partial: Ω₀ → Holonomy | Euclidean area ---
+  r_partial = 0.0364  (p = 4.60e-02)
+
+--- BIC: Predicting holonomy angle ---
+  Ω₀ (S²):           BIC = -2342.3  R² = 0.0003
+  Euclidean area:     BIC = -2342.9  R² = 0.0005
+
+============================================================
+ANALYSIS C: Holonomy vs Solid Angle — Binned Analysis
+============================================================
+Does holonomy angle follow Ω₀ monotonically,
+or does it peak and fall (as ASBH predicts for U(1))?
+
+                   Ω₀ range   mean Ω₀  mean Hol   std Hol      N
+  ────────────────────────────────────────────────────────────
+        (-0.000746, 0.0445]     0.021     1.389     0.626    300
+            (0.0445, 0.105]     0.071     1.402     0.684    300
+             (0.105, 0.195]     0.148     1.379     0.659    300
+             (0.195, 0.331]     0.260     1.458     0.642    300
+              (0.331, 0.52]     0.423     1.343     0.661    300
+              (0.52, 0.806]     0.654     1.403     0.698    300
+             (0.806, 1.264]     1.010     1.423     0.699    300
+             (1.264, 2.131]     1.654     1.441     0.701    300
+             (2.131, 6.283]     4.963     1.442     0.688    600
+
+============================================================
+ANALYSIS D: Same Identity Triangle, Different Behaviors
+============================================================
+Fix A,B,C (same Ω₀). Vary behaviors X,Y,Z.
+How much does holonomy vary? This tests whether
+the connection (behavior = dominanta) matters beyond geometry.
+
+  Triangles analyzed: 20
+
+  Mean CV of holonomy (across behavior variations): 0.381
+  This means: ~38% of holonomy variation comes from behaviors (connection),
+  not from geometry (base). In ASBH terms: the connection matters.
+
+      Ω₀   Mean Hol    Std Hol      CV  Triangle
+  ───────────────────────────────────────────────────────────────────────────
+   0.053      1.464      0.529   0.362  female—manager_of_branch_store—sheriff
+   0.077      0.728      0.374   0.514  actor—bandit—deadbeat_dad
+   0.144      1.042      0.435   0.418  bachelor—brunette—chap
+   0.292      1.400      0.548   0.391  priest—funeral_director—tv_repairman
+   0.300      1.089      0.448   0.412  banker—freeloader—degenerate
+   0.408      1.101      0.600   0.545  interpreter—informant—big_shot
+   0.425      0.904      0.406   0.449  maniac—female—machine_operator_in_a_factory
+   0.526      1.438      0.698   0.486  counselor—bigot—capitalist
+   0.741      1.228      0.661   0.538  army_chaplain—slave_driver—anesthetist
+   0.752      1.962      0.415   0.211  dropout—introvert—autistic_person
+   1.100      1.445      0.358   0.248  gambler—superior—automobile_assembler
+   1.165      2.177      0.559   0.257  widow—photographer—ex_convict
+   1.396      1.402      0.486   0.347  gold_digger—relation—rat
+   1.455      1.484      0.495   0.334  slut—chain_smoker—star
+   1.582      1.630      0.494   0.303  snot—celebrity—banker
+   2.180      1.914      0.482   0.252  battered_woman—accounting_clerk—principal
+   6.283      1.269      0.522   0.411  criminal—novice—diplomat
+   6.283      0.945      0.324   0.343  chairman_of_the_board—hostage—sophomore
+   6.283      2.107      0.504   0.239  underachiever—outlaw—dental_assistant
+   6.283      1.077      0.593   0.551  kidnapper—kid—hermit
+
+============================================================
+OVERALL SUMMARY
+============================================================
+
+ANALYSIS A (single event, actor shift on S²):
+  Ω₀ → Angular shift:  r = 0.2448
+  Euc area → Ang shift: r = 0.1629
+
+ANALYSIS B (closed loop, holonomy analog):
+  Ω₀ → Holonomy angle: r = 0.0185  ρ = 0.0195
+  Euc area → Holonomy:  r = -0.0228
+
+ANALYSIS C (binned): See table above for monotonicity pattern.
+
+ANALYSIS D (same triangle, different behaviors):
+  Mean CV = 0.381
+  → Behaviors (≈ connection) explain ~38% variation in holonomy.
+
+INTERPRETATION:
+  If Ω₀ predicts holonomy (r > 0.3): geometry of S² matters for transitions
+  If behaviors dominate (high CV): connection (dominanta) matters too
+  If both: ASBH structure (base + connection) captures real dynamics
+  If neither: ACT dynamics are not geometric in ASBH sense
+

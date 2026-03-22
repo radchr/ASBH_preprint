@@ -1,0 +1,26 @@
+Related pairs matched: 906
+Unrelated pairs matched: 865
+
+=================================================================
+PREDICTING SEMANTIC RELATEDNESS FROM VAD GEOMETRY
+N = 906 related word pairs
+=================================================================
+
+  Predictor                    r         ρ         BIC        R²
+  ──────────────────────────────────────────────────────────
+  S² angular             -0.0947   -0.0734     -3999.3    0.0090
+  Euclidean ℝ³           -0.0832   -0.0733     -3997.4    0.0069
+  VAD cosine             -0.0890   -0.0734     -3998.4    0.0079
+
+  Partial S² | Euclidean:   r = -0.0474  (p = 1.54e-01)
+  Partial Euclidean | S²:   r = -0.0136  (p = 6.84e-01)
+
+=================================================================
+DISCRIMINATING RELATED vs UNRELATED
+=================================================================
+  S² angular     : t= -12.19, p=7.14e-33, Cohen's d=-0.577
+    related mean=0.139, unrelated mean=0.213
+  Euclidean      : t= -15.72, p=3.17e-52, Cohen's d=-0.745
+    related mean=1.671, unrelated mean=2.561
+
+Done.

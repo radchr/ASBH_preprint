@@ -1,0 +1,90 @@
+ACT: 929 identities, 814 behaviors
+
+======================================================================
+ANALYSIS #4: DEFLECTION × Ω₀ STRATIFIED BY EPA NORM
+======================================================================
+Question: Does the weak r=0.04 (defl ↔ Ω₀) become stronger
+when we control for EPA norm? If yes → norm was confound.
+
+  Overall: r(Ω₀, deflection) = 0.1806 (p=6.92e-38), N=4994
+
+  Stratified by mean EPA norm:
+    low  norm (mean=1.53): r = 0.2728 (p=8.43e-30), N=1665
+    mid  norm (mean=2.20): r = 0.1977 (p=3.95e-16), N=1664
+    high norm (mean=2.91): r = 0.1102 (p=6.58e-06), N=1665
+
+  Partial r(Ω₀, deflection | norm) = 0.1960 (p=2.00e-44)
+  r(norm, deflection) = 0.1487 (p=4.32e-26)
+  r(norm, Ω₀) = -0.0841 (p=2.68e-09)
+
+  Interpretation:
+  → Partial r (0.196) ≈ raw r (0.181): norm NOT the main confound
+    Deflection and Ω₀ genuinely measure different things
+
+======================================================================
+ANALYSIS #5: ELLIPSOIDAL CORRECTION OF Ω₀
+======================================================================
+  ACT axis scales: σ_E=1.559, σ_P=1.317, σ_A=0.963
+  Ratio: 1.62 : 1.37 : 1.00
+
+  Predicting angular shift on S²:
+  Round Ω₀:      r = 0.2452  ρ = 0.3126
+  Ellipsoidal Ω₀: r = 0.2492  ρ = 0.3181
+  Improvement: Δr = +0.0040 (+1.7%)
+
+  BIC comparison:
+  Round:      BIC = -5379.3, R² = 0.0601
+  Ellipsoidal: BIC = -5390.0, R² = 0.0621
+  ΔBIC = -10.6 (ellipsoidal better)
+
+======================================================================
+ANALYSIS X: SPAML TRIAL-LEVEL RT × CENTERED WARRINER
+======================================================================
+Using extracted SPAML English trial data with actual RT.
+  SPAML correct trials: 31062
+  Unique words: 1205
+  SPAML word list: 5000 entries
+  Columns: ['en_cue', 'en_target', 'type', 'cue_type', 'target_type', 'en_cosine']
+  Matched words with RT + VAD: 1121
+
+  EPA norm → RT: r = -0.0220 (p=4.61e-01)
+  Valence → RT: r = -0.0713 (p=1.70e-02)
+  Arousal → RT: r = 0.0327 (p=2.74e-01)
+  θ (polar) → RT: r = 0.0791 (p=8.06e-03)
+  φ (azimuthal) → RT: r = -0.0085 (p=7.77e-01)
+
+  Multiple regression RT ~ norm + θ + φ:
+    R² = 0.0069
+    β_norm = -4.5868, β_θ = 26.5352, β_φ = -1.2370
+    Norm only           : BIC = 11490.9, R² = 0.0005
+    Direction (θ,φ)     : BIC = 11491.1, R² = 0.0065
+    Both                : BIC = 11497.7, R² = 0.0069
+
+======================================================================
+GRAND SUMMARY — THIRD WAVE
+======================================================================
+
+#4. DEFLECTION × Ω₀ AT FIXED NORM:
+   Raw r(Ω₀, deflection) = 0.1806
+   Partial r(Ω₀, deflection | norm) = 0.1960
+   r(norm, deflection) = 0.1487
+   Stratified:
+     Low norm:  r = 0.2728
+     Mid norm:  r = 0.1977
+     High norm: r = 0.1102
+   → Deflection and Ω₀ genuinely measure different things
+
+#5. ELLIPSOIDAL CORRECTION:
+   Round Ω₀ → angular shift:      r = 0.2452
+   Ellipsoidal Ω₀ → angular shift: r = 0.2492
+   Improvement: +1.7%
+   ΔBIC = -10.6
+   → Ellipsoidal BETTER
+
+X. SPAML TRIAL RT × CENTERED WARRINER:
+   Words with RT + VAD: 1121
+   Norm → RT: r = -0.0220
+   Valence → RT: r = -0.0713
+   → Norm effect weak
+   → Weak or no S² effect on single-word RT
+
